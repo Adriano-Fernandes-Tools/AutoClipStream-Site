@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Conectando ao AutoClipStream...</title>
+<style>
+  body{font-family:Segoe UI,system-ui,sans-serif;background:#0f1115;color:#e5e7eb;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}
+  p{color:#9ca3af;max-width:420px}
+</style>
+</head>
+<body>
+<div>
+  <h2 id="t">Voltando para o AutoClipStream...</h2>
+  <p id="m">Se nada acontecer, confira se o AutoClipStream está aberto neste computador.</p>
+</div>
+<script>
+  // Repassa só os parâmetros do login para o app local (nada é guardado nem enviado a servidores).
+  var q = new URLSearchParams(location.search);
+  var out = new URLSearchParams();
+  ["code", "state", "error", "error_reason", "error_description"].forEach(function (k) {
+    if (q.has(k)) out.set(k, q.get(k));
+  });
+  if (out.has("code") || out.has("error")) {
+    location.replace("http://127.0.0.1:8795/oauth/instagram?" + out.toString());
+  } else {
+    document.getElementById("t").textContent = "Nada para repassar";
+    document.getElementById("m").textContent = "Esta página só funciona depois do login do Instagram no AutoClipStream.";
+  }
+</script>
+</body>
+</html>
