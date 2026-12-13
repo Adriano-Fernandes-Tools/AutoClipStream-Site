@@ -3,31 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AutoClipStream</title>
+<title>AutoClipStream — transforme suas lives em clipes automaticamente</title>
+<meta name="description" content="Programa para Windows que grava lives da Twitch e do YouTube, transcreve, encontra os melhores momentos e gera os clipes prontos.">
+<link rel="icon" href="favicon.ico">
 <style>
-  body{font-family:Segoe UI,system-ui,sans-serif;background:#0f1115;color:#e5e7eb;margin:0;line-height:1.6}
-  main{max-width:720px;margin:0 auto;padding:48px 24px}
-  h1{margin-top:0} a{color:#a78bfa} li{margin:6px 0}
-  nav a{margin-right:16px}
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e5e7eb;--dim:#9ca3af;--accent:#8b5cf6;--accent2:#a78bfa}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{padding:20px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;color:var(--txt)}
+  .brand img{width:32px;height:32px}
+  nav a{margin-left:20px;color:var(--dim);font-size:14px}
+  .hero{text-align:center;padding:72px 0 56px}
+  .hero img{width:96px;height:96px}
+  h1{font-size:42px;line-height:1.15;margin:16px 0 12px}
+  .hero p.sub{font-size:19px;color:var(--dim);max-width:640px;margin:0 auto 32px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:14px 28px;border-radius:10px;font-size:17px}
+  .btn:hover{background:#7c3aed;text-decoration:none}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-size:15px;padding:12px 20px;margin-left:10px;font-weight:500}
+  .btn-ghost:hover{background:var(--card)}
+  .meta{margin-top:14px;font-size:14px;color:var(--dim)}
+  section{padding:48px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 8px}
+  .lead{color:var(--dim);margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card .n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:14px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--dim);font-size:15px}
+  .tag{display:inline-block;font-size:12px;background:#262b36;color:var(--dim);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+  ul.list{padding-left:20px;margin:0} ul.list li{margin:8px 0;color:var(--txt)}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--dim);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+  @media(max-width:560px){h1{font-size:32px}.btn-ghost{margin:12px 0 0 0}nav{display:none}}
 </style>
 </head>
 <body>
-<main>
-  <h1>AutoClipStream</h1>
-  <p>O AutoClipStream é um programa para Windows que grava lives, encontra os melhores momentos e gera os clipes automaticamente. Depois, o usuário pode publicar os clipes verticais (9:16) no YouTube Shorts, no TikTok e no Instagram Reels, usando a própria conta.</p>
-  <h2>O que ele faz</h2>
-  <ul>
-    <li>Grava as lives dos canais cadastrados pelo usuário.</li>
-    <li>Transcreve e analisa a gravação no próprio computador.</li>
-    <li>Corta os clipes e gera a versão vertical com título e legenda.</li>
-    <li>Publica os clipes nas redes sociais, somente quando o usuário conecta a conta e manda postar.</li>
-  </ul>
-  <p>Tudo roda no computador do usuário. O programa não possui servidor próprio e não envia vídeos nem dados pessoais para o desenvolvedor.</p>
-  <nav>
-    <a href="privacidade.html">Política de Privacidade</a>
-    <a href="termos.html">Termos de Serviço</a>
-    <a href="https://github.com/Adriano-Fernandes-Tools/AutoClipStream">Código e downloads</a>
-  </nav>
-</main>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.png" alt="">AutoClipStream</a>
+    <nav>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#baixar">Baixar</a>
+      <a href="https://github.com/Adriano-Fernandes-Tools/AutoClipStream">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <img src="logo.png" alt="Logo do AutoClipStream">
+    <h1>Suas lives viram clipes.<br>Sem você editar nada.</h1>
+    <p class="sub">O AutoClipStream grava as lives da Twitch e do YouTube, encontra os melhores momentos e entrega os clipes prontos, com legenda, no formato vertical.</p>
+    <a class="btn" id="dl" href="https://github.com/Adriano-Fernandes-Tools/AutoClipStream/releases/latest">Baixar para Windows</a>
+    <a class="btn btn-ghost" href="#como-funciona">Como funciona</a>
+    <div class="meta" id="dlmeta">Windows 10 ou 11 · gratuito</div>
+  </div>
+</div>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <p class="lead">Tudo roda no seu computador. Você escolhe o quanto deixar automático.</p>
+    <div class="grid">
+      <div class="card"><div class="n">1</div><h3>Grava a live</h3><p>Grava os canais que você cadastrar, em blocos de 10 minutos, e fica de olho quando o canal está offline.</p></div>
+      <div class="card"><div class="n">2</div><h3>Transcreve</h3><p>Usa o Whisper (faster-whisper) na sua GPU ou CPU para gerar a transcrição e a legenda de cada bloco.</p></div>
+      <div class="card"><div class="n">3</div><h3>Acha os destaques</h3><p>Analisa áudio, fala, chat ao vivo e cenas, com IA local ou externa se você quiser, para achar os melhores momentos.</p></div>
+      <div class="card"><div class="n">4</div><h3>Entrega os clipes</h3><p>Corta os clipes em MP4 com legenda e, se preferir editar, monta a timeline para Premiere, DaVinci ou CapCut.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>O que você leva</h2>
+    <p class="lead">Um fluxo completo, do começo da live ao clipe pronto.</p>
+    <ul class="list">
+      <li>Gravação contínua de lives da <b>Twitch</b> e do <b>YouTube</b>, com vários canais ao mesmo tempo.</li>
+      <li>Clipes verticais <b>9:16</b> prontos, com título e legenda.</li>
+      <li>Timeline em XML para <b>Adobe Premiere Pro</b>, DaVinci e CapCut.</li>
+      <li>Atualização automática pelo próprio programa, sem perder canais nem gravações.</li>
+      <li>Publicação direta dos clipes no <b>YouTube Shorts</b>, <b>TikTok</b> e <b>Instagram Reels</b> <span class="tag">em breve</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="baixar">
+  <div class="wrap">
+    <h2>Baixar e instalar</h2>
+    <p class="lead">Não precisa instalar Python nem nada antes.</p>
+    <div class="grid">
+      <div class="card"><div class="n">1</div><h3>Baixe</h3><p>Use o botão abaixo para pegar o instalador mais recente.</p></div>
+      <div class="card"><div class="n">2</div><h3>Instale</h3><p>Execute o instalador. Se o Windows mostrar um aviso de segurança, clique em <b>Mais informações → Executar assim mesmo</b>.</p></div>
+      <div class="card"><div class="n">3</div><h3>Configure</h3><p>No primeiro uso, um assistente confere o ambiente, instala o FFmpeg com um clique e cadastra o seu primeiro canal.</p></div>
+    </div>
+    <p style="margin-top:28px">
+      <a class="btn" id="dl2" href="https://github.com/Adriano-Fernandes-Tools/AutoClipStream/releases/latest">Baixar instalador</a>
+      <a class="btn btn-ghost" id="dlzip" href="https://github.com/Adriano-Fernandes-Tools/AutoClipStream/releases/latest">Versão portátil (.zip)</a>
+    </p>
+    <div class="meta" id="dlmeta2"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>AutoClipStream · feito para criadores de conteúdo</div>
+    <div>
+      <a href="privacidade.html">Política de Privacidade</a> ·
+      <a href="termos.html">Termos de Serviço</a> ·
+      <a href="https://github.com/Adriano-Fernandes-Tools/AutoClipStream/issues">Suporte</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Aponta os botões para o instalador da versão mais recente (se a consulta falhar, o link padrão leva à página de releases).
+  (function () {
+    var api = "https://api.github.com/repos/Adriano-Fernandes-Tools/AutoClipStream/releases/latest";
+    fetch(api).then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
+      if (!rel || !rel.assets) return;
+      var setup = rel.assets.find(function (a) { return /setup.*\.exe$/i.test(a.name); });
+      var zip = rel.assets.find(function (a) { return /portable.*\.zip$/i.test(a.name); });
+      var mb = function (a) { return Math.round(a.size / 1048576) + " MB"; };
+      var ver = rel.tag_name || "";
+      if (setup) {
+        document.getElementById("dl").href = setup.browser_download_url;
+        document.getElementById("dl2").href = setup.browser_download_url;
+        document.getElementById("dlmeta").textContent = "Versão " + ver + " · " + mb(setup) + " · Windows 10 ou 11 · gratuito";
+        document.getElementById("dlmeta2").textContent = "Instalador " + ver + " (" + mb(setup) + ")";
+      }
+      if (zip) document.getElementById("dlzip").href = zip.browser_download_url;
+    }).catch(function () {});
+  })();
+</script>
 </body>
 </html>
