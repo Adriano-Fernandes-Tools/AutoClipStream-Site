@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assinar a Publicação nas redes — AutoClipStream</title>
+<meta name="description" content="Libere a publicação direta dos clipes no YouTube Shorts, TikTok e Instagram Reels.">
+<link rel="icon" href="favicon.ico">
+<style>
+  :root{--bg:#0f1115;--card:#171a21;--line:#262b36;--txt:#e5e7eb;--dim:#9ca3af;--accent:#8b5cf6;--accent2:#a78bfa;--ok:#34d399;--warn:#f0a35e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{padding:20px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;color:var(--txt)}
+  .brand img{width:32px;height:32px}
+  h1{font-size:34px;line-height:1.2;margin:40px 0 8px;text-align:center}
+  .sub{color:var(--dim);text-align:center;max-width:620px;margin:0 auto 32px}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:680px;margin:0 auto 28px}
+  .plan{position:relative;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px;cursor:pointer;display:block}
+  .plan input{position:absolute;opacity:0}
+  .plan:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 3px rgba(139,92,246,.18)}
+  .plan h3{margin:0 0 4px;font-size:18px}
+  .price{font-size:32px;font-weight:700;margin:6px 0}
+  .price small{font-size:14px;font-weight:400;color:var(--dim)}
+  .plan p{margin:0;color:var(--dim);font-size:14px}
+  .badge{position:absolute;top:-11px;right:16px;background:var(--accent);color:#fff;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px}
+  form{max-width:680px;margin:0 auto}
+  label.f{display:block;font-size:14px;color:var(--dim);margin:14px 0 6px}
+  input[type=text],input[type=email]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px}
+  input[type=text]:focus,input[type=email]:focus{outline:2px solid var(--accent);border-color:transparent}
+  .btn{display:block;width:100%;margin-top:22px;background:var(--accent);color:#fff;font-weight:600;padding:15px;border:0;border-radius:10px;font-size:17px;cursor:pointer}
+  .btn:hover{background:#7c3aed} .btn:disabled{opacity:.5;cursor:not-allowed}
+  .note{font-size:13px;color:var(--dim);margin-top:10px;text-align:center}
+  .msg{max-width:680px;margin:18px auto 0;padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;display:none}
+  .msg.warn{display:block;border-color:var(--warn);color:var(--warn)}
+  .msg.ok{display:block;border-color:var(--ok);color:var(--ok)}
+  .key{font-family:Consolas,monospace;font-size:18px;letter-spacing:.5px;color:var(--txt);background:#0b0d11;border:1px dashed var(--accent);border-radius:10px;padding:14px;margin:12px 0;word-break:break-all;user-select:all}
+  .incl{max-width:680px;margin:36px auto 0}
+  .incl h2{font-size:20px;margin:0 0 10px}
+  .incl li{margin:6px 0}
+  details{max-width:680px;margin:36px auto 0;border-top:1px solid var(--line);padding-top:18px}
+  summary{cursor:pointer;color:var(--accent2)}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0;color:var(--dim);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.png" alt="">AutoClipStream</a>
+    <a href="./" style="font-size:14px;color:var(--dim)">&larr; Voltar ao início</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Publique seus clipes direto nas redes</h1>
+  <p class="sub">Libere o envio dos clipes 9:16 para <b>YouTube Shorts</b>, <b>TikTok</b> e <b>Instagram Reels</b> sem sair do app. O resto do AutoClipStream continua gratuito.</p>
+
+  <div id="msgRetorno" class="msg"></div>
+
+  <form id="form" onsubmit="return pagar(event)">
+    <div class="plans">
+      <label class="plan">
+        <input type="radio" name="plano" value="anual" checked>
+        <h3>Plano anual</h3>
+        <div class="price"><span id="pAnual">R$ 59,90</span> <small>/ ano</small></div>
+        <p>1 ano de acesso, para 1 computador.</p>
+      </label>
+      <label class="plan">
+        <span class="badge">Melhor valor</span>
+        <input type="radio" name="plano" value="vitalicio">
+        <h3>Vitalício</h3>
+        <div class="price"><span id="pVital">R$ 149,90</span> <small>pagamento único</small></div>
+        <p>Acesso sem prazo, para 1 computador.</p>
+      </label>
+    </div>
+
+    <label class="f" for="nome">Nome completo</label>
+    <input id="nome" type="text" required minlength="5" autocomplete="name" placeholder="Seu nome completo">
+    <label class="f" for="email">E-mail (para o comprovante e a recuperação da chave)</label>
+    <input id="email" type="email" required autocomplete="email" placeholder="voce@exemplo.com">
+
+    <button class="btn" id="btnPagar" type="submit">Ir para o pagamento</button>
+    <p class="note">Pix ou cartão, pelo Mercado Pago. Você volta para esta página e recebe a chave na tela.</p>
+  </form>
+
+  <div class="incl">
+    <h2>O que está incluído</h2>
+    <ul>
+      <li>Publicação direta no YouTube Shorts, TikTok e Instagram Reels.</li>
+      <li>Título, descrição e hashtags sugeridos pela IA.</li>
+      <li>Fila de envio com status e novas tentativas automáticas.</li>
+      <li>Atualizações do app.</li>
+      <li>Uma licença vale para <b>1 computador</b>; para trocar de PC, use "Desativar neste PC" no app.</li>
+    </ul>
+  </div>
+
+  <details id="recuperar">
+    <summary>Já comprei e perdi a chave</summary>
+    <form onsubmit="return recuperar(event)">
+      <label class="f" for="rEmail">E-mail usado na compra</label>
+      <input id="rEmail" type="email" required>
+      <label class="f" for="rPag">Número do pagamento (está no comprovante do Mercado Pago)</label>
+      <input id="rPag" type="text" required>
+      <button class="btn" type="submit">Recuperar minha chave</button>
+    </form>
+    <div id="msgRec" class="msg"></div>
+  </details>
+</div>
+
+<footer>
+  <div class="wrap">
+    <a href="termos.html">Termos</a> &middot; <a href="privacidade.html">Privacidade</a> &middot;
+    <a href="https://github.com/Adriano-Fernandes-Tools/AutoClipStream/issues">Suporte</a>
+  </div>
+</footer>
+
+<script>
+/* ===== CONFIGURAÇÃO (preencher quando o pagamento for ligado) ===== */
+const WORKER_URL = 'https://autoclipstream-license.anthony-souza.workers.dev';
+const PAGAMENTO_ATIVO = false;   // vira true quando o Worker tiver a rota /checkout e o token do Mercado Pago
+/* Valores fictícios, só para o visual. Os valores reais são cobrados pelo Worker. */
+/* ================================================================== */
+
+function msg(el, tipo, html){ el.className = 'msg ' + tipo; el.innerHTML = html; }
+
+async function pagar(ev){
+  ev.preventDefault();
+  const m = document.getElementById('msgRetorno');
+  if (!PAGAMENTO_ATIVO){
+    msg(m, 'warn', 'Os pagamentos ainda não foram abertos. Em breve você poderá assinar por aqui.');
+    m.scrollIntoView({behavior:'smooth', block:'center'});
+    return false;
+  }
+  const btn = document.getElementById('btnPagar');
+  btn.disabled = true; btn.textContent = 'Abrindo o pagamento...';
+  try{
+    const r = await fetch(WORKER_URL + '/checkout', {
+      method: 'POST', headers: {'content-type':'application/json'},
+      body: JSON.stringify({
+        plano: document.querySelector('input[name=plano]:checked').value,
+        nome: document.getElementById('nome').value.trim(),
+        email: document.getElementById('email').value.trim()
+      })
+    });
+    const d = await r.json();
+    if (!r.ok || !d.url) throw new Error(d.error || 'Não foi possível iniciar o pagamento.');
+    location.href = d.url;   // vai para o Mercado Pago
+  }catch(e){
+    msg(m, 'warn', e.message);
+    btn.disabled = false; btn.textContent = 'Ir para o pagamento';
+  }
+  return false;
+}
+
+async function recuperar(ev){
+  ev.preventDefault();
+  const m = document.getElementById('msgRec');
+  try{
+    const r = await fetch(WORKER_URL + '/license/recover', {
+      method: 'POST', headers: {'content-type':'application/json'},
+      body: JSON.stringify({email: document.getElementById('rEmail').value.trim(), pagamento: document.getElementById('rPag').value.trim()})
+    });
+    const d = await r.json();
+    if (!d.ok) { msg(m, 'warn', 'Não encontrei uma licença com esses dados. Confira o e-mail e o número do pagamento.'); return false; }
+    msg(m, 'ok', d.licencas.map(l => 'Sua chave (' + l.plan + '):<div class="key">' + l.key + '</div>').join(''));
+  }catch(e){ msg(m, 'warn', 'Erro de conexão. Tente de novo.'); }
+  return false;
+}
+
+/* Volta do Mercado Pago: ?status=approved&licenca=XXXX (a rota de retorno do Worker preenche isso) */
+(function(){
+  const q = new URLSearchParams(location.search);
+  const m = document.getElementById('msgRetorno');
+  if (q.get('licenca')) {
+    msg(m, 'ok', 'Pagamento aprovado! Sua chave de licença (guarde com cuidado):<div class="key">' + q.get('licenca').replace(/[^0-9A-Za-z-]/g,'') + '</div>No app, abra a aba <b>Publicar</b>, cole a chave e clique em <b>Ativar</b>.');
+  } else if (q.get('status') === 'pending') {
+    msg(m, 'warn', 'Pagamento pendente (Pix aguardando). Assim que for confirmado, volte aqui e use "Já comprei e perdi a chave".');
+  } else if (q.get('status') === 'failure') {
+    msg(m, 'warn', 'O pagamento não foi concluído. Você pode tentar de novo.');
+  }
+})();
+</script>
+</body>
+</html>
